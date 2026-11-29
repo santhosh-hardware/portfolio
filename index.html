@@ -6,100 +6,66 @@
   <link rel="icon" href="logo.png" type="image/png">
   <title>Santhosh S | Electronics Engineer</title>
   <link rel="stylesheet" href="styles.css">
-  <!-- JSZip library so you can pack any local folder into a downloadable .zip right in the browser -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
-    /* Clean styles for the Project Download Table & Uploader (works alongside your styles.css) */
-    .project-table {
+    .project-search {
       width: 100%;
-      border-collapse: collapse;
-      margin-top: 1rem;
-      background: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      max-width: 420px;
+      padding: 10px 14px;
+      margin: 12px 0 20px;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
-      overflow: hidden;
+      font-size: 0.95rem;
+      box-sizing: border-box;
     }
-    .project-table th,
-    .project-table td {
-      padding: 12px 15px;
-      text-align: left;
-      border-bottom: 1px solid #e2e8f0;
+    .project-search:focus {
+      outline: none;
+      border-color: #0284c7;
     }
-    .project-table th {
-      background-color: #1e293b;
-      color: #ffffff;
-      font-weight: 600;
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
-    .project-table tr:hover {
-      background-color: #f8fafc;
+    .project-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .project-card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+    .project-card p {
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: #475569;
+    }
+    .project-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
     }
     .btn-download {
       display: inline-block;
-      padding: 7px 14px;
+      padding: 8px 14px;
       background-color: #0284c7;
       color: #ffffff !important;
       text-decoration: none;
-      border-radius: 4px;
+      border-radius: 5px;
       font-size: 0.9rem;
       font-weight: 500;
-      transition: background 0.2s ease;
     }
     .btn-download:hover {
       background-color: #0369a1;
     }
-    .btn-secondary {
-      display: inline-block;
-      padding: 7px 12px;
-      background-color: #475569;
-      color: #ffffff !important;
-      text-decoration: none;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      margin-left: 6px;
-    }
-    .btn-secondary:hover {
-      background-color: #334155;
-    }
-    .upload-helper {
-      margin-top: 2rem;
-      padding: 1.25rem;
-      border: 1px dashed #94a3b8;
-      border-radius: 6px;
-      background-color: #f8fafc;
-    }
-    .upload-helper h4 {
-      margin-top: 0;
-      color: #1e293b;
-    }
-    .upload-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+    #noProjectMsg {
+      display: none;
+      color: #64748b;
       margin-top: 10px;
-    }
-    .btn-pack {
-      padding: 8px 16px;
-      background-color: #16a34a;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .btn-pack:hover {
-      background-color: #15803d;
-    }
-    #uploadStatus {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: #0f172a;
-    }
-    @media (max-width: 768px) {
-      .project-table {
-        display: block;
-        overflow-x: auto;
-      }
     }
   </style>
 </head>
@@ -159,7 +125,7 @@
     <h2>Skills</h2>
     <ul>
       <li>PCB Design: KiCad</li>
-      <li>Circuit Simulation: LTspice & Proteus</li>
+      <li>Circuit Simulation: LTspice</li>
       <li>Circuit Debugging & Repair</li>
       <li>Embedded Firmware</li>
       <li>Power Supply Design</li>
@@ -169,60 +135,49 @@
 
 <section id="projects" class="section">
   <div class="container">
-    <h2>Projects & Downloadable Design Packages</h2>
-    <p>HR and technical recruiters can download complete project folders (schematics, LTspice simulations, KiCad PCB files, BOM, and <code>DESIGN_NOTES.md</code>) as ZIP archives below:</p>
+    <h2>Projects</h2>
 
-    <table class="project-table">
-      <thead>
-        <tr>
-          <th>Project Name</th>
-          <th>Description & Tools</th>
-          <th>Included Files</th>
-          <th>Download Project Folder (HR)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>12V to 8V DC Buck Converter</strong></td>
-          <td>MOSFET step-down converter simulation & design calculations (LTspice).</td>
-          <td><code>.asc</code>, <code>.plt</code>, <code>DESIGN_NOTES.md</code></td>
-          <td>
-            <a href="projects/Buck_12V-8V_MOSFET_v1.0.zip" download class="btn-download">Download ZIP</a>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>Regulated Power Supply (24V AC to 14V DC)</strong></td>
-          <td>Linear regulated power supply using LT1086 with full PCB layout (LTspice & KiCad).</td>
-          <td>KiCad PCB, Schematic, PDF, BOM</td>
-          <td>
-            <a href="projects/Regulated_PSU_24AC_14DC.zip" download class="btn-download">Download ZIP</a>
-            <a href="pcb2.pdf" target="_blank" class="btn-secondary">View PDF</a>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>Smart Grid System</strong></td>
-          <td>IoT-based energy monitoring and telemetry system.</td>
-          <td>Firmware Source, Schematic, Docs</td>
-          <td>
-            <a href="projects/Smart_Grid_System.zip" download class="btn-download">Download ZIP</a>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <input
+      type="text"
+      id="projectSearch"
+      class="project-search"
+      placeholder="Search projects (e.g., Buck, LT1086, Smart Grid)..."
+      onkeyup="filterProjects()"
+    >
 
-    <!-- Folder-to-ZIP Uploader Tool for You (Creates a downloadable ZIP from any local folder) -->
-    <div class="upload-helper">
-      <h4>Owner Tool: Select & Package a Project Folder for Upload</h4>
-      <p style="font-size: 0.9rem; margin: 4px 0 8px;">
-        Choose a project folder from your computer (for example, <code>Buck_12V-8V_MOSFET_v1.0</code>). This tool packs all files inside it into a <code>.zip</code> and adds a download row above so you can commit the <code>.zip</code> to your <code>projects/</code> folder on GitHub.
-      </p>
-      <div class="upload-controls">
-        <input type="file" id="folderInput" webkitdirectory directory multiple>
-        <input type="text" id="projectDesc" placeholder="Short project description (e.g., KiCad + LTspice)" style="padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px; min-width: 240px;">
-        <button type="button" class="btn-pack" onclick="packAndPreviewFolder()">Pack Folder & Add Row</button>
+    <div class="project-grid" id="projectList">
+      <div class="project-card">
+        <div>
+          <h3>12V to 8V DC Buck Converter</h3>
+          <p>MOSFET step-down converter simulation and design notes in LTspice.</p>
+        </div>
+        <div class="project-actions">
+          <a href="projects/Buck_12V-8V_MOSFET_v1.0.zip" download class="btn-download">Download Project</a>
+        </div>
       </div>
-      <div id="uploadStatus"></div>
+
+      <div class="project-card">
+        <div>
+          <h3>Regulated Power Supply</h3>
+          <p>Designed 24V AC to 14V DC regulated supply using LT1086 in LTspice & KiCad.</p>
+        </div>
+        <div class="project-actions">
+          <a href="projects/Regulated_Power_Supply.zip" download class="btn-download">Download Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <h3>Smart Grid System</h3>
+          <p>IoT-based energy monitoring system with embedded firmware.</p>
+        </div>
+        <div class="project-actions">
+          <a href="projects/Smart_Grid_System.zip" download class="btn-download">Download Project</a>
+        </div>
+      </div>
     </div>
+
+    <p id="noProjectMsg">No matching projects found.</p>
   </div>
 </section>
 
@@ -231,13 +186,13 @@
     <h2>PCB Portfolio</h2>
 
     <div class="card">
-      <img src="pcb1.png" alt="LTspice Power Supply Design">
+      <img src="pcb1.png" alt="PCB Design">
       <p>Power Supply Design in LTspice</p>
       <a href="pcb1.pdf" target="_blank">View Document</a>
     </div>
 
     <div class="card">
-      <img src="pcb2.png" alt="24V AC to 14V DC KiCad PCB Design">
+      <img src="pcb2.png" alt="PCB Design">
       <p>Power Supply 24V AC to 14V DC KiCad PCB Design</p>
       <a href="pcb2.pdf" target="_blank">View Document</a>
     </div>
@@ -258,61 +213,22 @@
 </footer>
 
 <script>
-  async function packAndPreviewFolder() {
-    const input = document.getElementById('folderInput');
-    const descInput = document.getElementById('projectDesc');
-    const status = document.getElementById('uploadStatus');
+  function filterProjects() {
+    const query = document.getElementById('projectSearch').value.toLowerCase();
+    const cards = document.querySelectorAll('#projectList .project-card');
+    let visibleCount = 0;
 
-    if (!input.files || input.files.length === 0) {
-      status.textContent = "Please select a project folder first.";
-      return;
-    }
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      if (text.includes(query)) {
+        card.style.display = 'flex';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
 
-    if (typeof JSZip === "undefined") {
-      status.textContent = "JSZip library failed to load. Check your internet connection.";
-      return;
-    }
-
-    const zip = new JSZip();
-    const firstPath = input.files[0].webkitRelativePath || input.files[0].name;
-    const folderName = firstPath.includes('/') ? firstPath.split('/')[0] : 'Project_Archive';
-    const fileList = [];
-
-    for (const file of input.files) {
-      const relPath = file.webkitRelativePath || file.name;
-      zip.file(relPath, file);
-      fileList.push(file.name);
-    }
-
-    status.textContent = `Packing "${folderName}" (${input.files.length} files)...`;
-
-    const blob = await zip.generateAsync({ type: "blob" });
-    const zipFileName = `${folderName}.zip`;
-    const blobUrl = URL.createObjectURL(blob);
-
-    // Automatically download the generated .zip so you can save it into your website's /projects/ folder
-    const tempLink = document.createElement('a');
-    tempLink.href = blobUrl;
-    tempLink.download = zipFileName;
-    document.body.appendChild(tempLink);
-    tempLink.click();
-    document.body.removeChild(tempLink);
-
-    // Add a live preview row to the Projects table
-    const tbody = document.querySelector('.project-table tbody');
-    const row = document.createElement('tr');
-    const description = descInput.value.trim() || "Hardware / Simulation Project Package";
-    const summaryFiles = fileList.slice(0, 4).join(', ') + (fileList.length > 4 ? ` (+${fileList.length - 4} more)` : '');
-
-    row.innerHTML = `
-      <td><strong>${folderName}</strong></td>
-      <td>${description}</td>
-      <td><code>${summaryFiles}</code></td>
-      <td><a href="${blobUrl}" download="${zipFileName}" class="btn-download">Download ZIP</a></td>
-    `;
-    tbody.appendChild(row);
-
-    status.innerHTML = `<strong>Done!</strong> <code>${zipFileName}</code> has been downloaded to your computer. Move it into your website's <code>projects/</code> folder and push to GitHub so HR can download it permanently.`;
+    document.getElementById('noProjectMsg').style.display = visibleCount === 0 ? 'block' : 'none';
   }
 </script>
 
